@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRANOS_CITY</title>
+    <style>
+        body { margin: 0; background: #000; overflow: hidden; font-family: monospace; display: flex; justify-content: center; align-items: center; height: 100vh; flex-direction: column; }
+        
+        /* Бегущие белые цифры на фоне */
+        canvas { position: absolute; top: 0; left: 0; z-index: 1; opacity: 0.4; }
+
+        /* Большая белая буква К */
+        .k-center {
+            font-size: 15rem;
+            font-weight: 900;
+            color: #fff;
+            z-index: 2;
+            position: relative;
+            text-shadow: 3px 0 #f00, -3px 0 #0ff;
+            animation: glitch 0.15s infinite;
+        }
+
+        /* Белая надпись KRANOS снизу */
+        .kranos-bottom {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: -5px;
+            z-index: 3;
+            margin-top: -20px;
+            text-shadow: 3px 3px #f00;
+            animation: glitch 0.2s infinite reverse;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            30% { transform: translate(-3px, 1px) scale(1.02); }
+            70% { transform: translate(3px, -1px) scale(0.98); }
+            100% { transform: translate(0); }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="matrix"></canvas>
+    <div class="k-center">K</div>
+    <div class="kranos-bottom">KRANOS</div>
+
+    <script>
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const letters = "10";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function draw() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#fff'; // Только белые цифры
+            ctx.font = fontSize + 'px monospace';
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(draw, 35);
+    </script>
+</body>
+</html>
